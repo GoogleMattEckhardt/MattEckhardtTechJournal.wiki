@@ -38,7 +38,13 @@
 2.This user (first.lastname-adm) will be a Domain Administrator and will have a distinct suffix (ADM) to show this. Uncheck user must change password at next login.
 3.Add this user to the Domain Admins Group (if you dont want a domain admin, simply dont add to group)
 
-### JOINING WKS01 TO YOUR new domain
+### JOINING WKS01 TO YOUR NEW DOMAIN:
+1. If you haven't changed the hostname from the random assigned hostname, do so now.  Call it wks01-yourname (control panel, system security, system)
+
+
+### SETUP DHCP:
+1. Login to dhcp01-matt
+
 
 
 
