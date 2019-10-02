@@ -44,7 +44,11 @@
 
 ### SETUP DHCP:
 1. Login to dhcp01-matt
-2. use CMD to 
+2. On CentOS, use the nmtui tool.
+3. Select 'edit connection'
+4. Click on your proper connection
+5. Set the IPv4 configuration to manual
+6. Input your IP and netmask
 
 
 
