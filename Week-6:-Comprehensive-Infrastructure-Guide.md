@@ -44,6 +44,7 @@
 
 ### SETUP DHCP:
 1. Login to dhcp01-matt
+2. use CMD to 
 
 
 
