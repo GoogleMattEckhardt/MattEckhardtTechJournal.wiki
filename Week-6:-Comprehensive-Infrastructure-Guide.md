@@ -49,6 +49,45 @@
 4. Click on your proper connection
 5. Set the IPv4 configuration to manual
 6. Input your IP and netmask
+7. input systemctl restart network
+8. Useradd *username*
+9. passwd *password*
+10. input useradd -aG wheel *username*
+11. ssh into the dhcp01 or do it from there and sudo yum install dhcp
+12. vm into /etc/dhcp/dhcp.conf and add data for your network (need to sudo -i) first
+subnet 10.0.5.0 netmask 255.255.255.0 {
+     option routers 10.0.5.2;
+     option subnet-mask 255.255.255.0 ;
+     option domain-name "yourname.local";
+     option domain-name-servers 10.0.5.5;
+     range 10.0.5.100 10.0.5.150;
+
+}
+
+13. while still in sudo, type systemctl start dhcpd
+14. then do systemctl enable dhcpd
+15. type firewall-cmd --add-service=dhcp --permanent
+16. type firewall-cmd --reload
+17. type firewall-cmd --listall (double check)
+18. set the workstation back to automatic IP/DNS server addresses
+
+
+
+### SETUP ORGANIZATIONAL UNITS IN ACTIVE DIRECTORY
+1. Open up Active Directory Users and Computers in ad01
+2. Create an organizational unit called "SYS255", within this group we will add OU's for Accounts, Computers, and Groups.
+3. Within the SYS255\Accounts OU, create users alice, bob and charlie
+4. Drag WKS01 from the yourname.local\Computers OU to the SYS255\Computers OU.
+5. Within the SYS255\Groups OU, add a global security group called custom-desktop with users alice and bob
+6. Go to tools and open Group Policy Management
+7. Select the SYS255 OU and create a new group policy object called sys255-desktop. Once created, right click on the object and select Edit.
+8. Now, this SYS255-desktop Group Policy should only apply to those users in this OU who are members of the custom-desktop security group.  You set this using the security filters section of the group policy.  By default, All Authenticated Users have access to apply and read group policy, we will restrict this through the following steps.
+9. Add the custom-desktop group created earlier to the Security Filter
+10. Remove Authenticated Users from the Security Filter.
+11. Add Domain Computers
+12.  Delegation->Advanced (Uncheck Apply Group Policy, Select Deny)
+
+
 
 
 
