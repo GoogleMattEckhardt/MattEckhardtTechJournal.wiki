@@ -29,8 +29,11 @@
 9. Make a new forest make it yourname.local set a password
 10.Go to Server Manager/DNS/AD01 and go into DNS manager
 11. Find and expand the forward lookup zone for your new domain. You should have an entry for ad01.yourname.  This allows you to ping ad01 by hostname and/or domain name. Add an entry for fw01. select New Host (A or AAAA)
+
 12.Add a reference to fw01, go ahead and check "Create associated (PTR) record".
+
 13.Add a reverse primary lookup for all IP addresses in the 10.0.5.0/24 Network by selecting the New Zone options from the right-click context menu as shown below.  Use the defaults and add a Network ID for 10.0.5.
+
 14.Create a new PTR records from the A record of fw01-yourname and ad01-yourname by unchecking, applying checking the update PTR record check box and re-applying fw01's properties.
 
 ## MAKE NAMED DOMAIN USERS:
